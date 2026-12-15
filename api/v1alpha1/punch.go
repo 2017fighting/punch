@@ -1,8 +1,8 @@
 // Package v1alpha1 holds the Go mirror of home-ops' `Punch` CRD
-// (`punch.punch.raenzo.com/v1alpha1`).
+// (`punch.punch.internal/v1alpha1`).
 //
 // home-ops owns the contract: `infrastructure/punch/00-crds.yaml` is the API document,
-// and this package is downstream of it. `config/crd/punch.raenzo.com_punches.yaml` is a
+// and this package is downstream of it. `config/crd/punch.internal_punches.yaml` is a
 // verbatim copy and `crd_test.go` fails `go test ./...` when the two disagree — which is
 // the review gate ADR-0044 asks for (a `controller-gen` diff would be the other way to
 // say it; a test is cheaper than a generator and this module does no code generation).
@@ -16,7 +16,7 @@ import (
 
 const (
 	// GroupName is the CRD's API group.
-	GroupName = "punch.raenzo.com"
+	GroupName = "punch.internal"
 	// Version is the only served and stored version.
 	Version = "v1alpha1"
 	// Kind is the CRD's kind.

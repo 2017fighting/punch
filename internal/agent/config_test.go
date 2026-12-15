@@ -10,7 +10,7 @@ import (
 
 const goodConfig = `
 # punchd on the router (ADR-0044). Installed by home-ops' router files/.
-cluster_url = https://punch.raenzo.com   # the Edge Gate HTTPRoute
+cluster_url = https://punch.example.com   # the Edge Gate HTTPRoute
 token       = test-token
 stun        = stun.m-online.net
 http        = www.baidu.com
@@ -27,7 +27,7 @@ func TestParseConfig(t *testing.T) {
 		t.Fatalf("ParseConfig: %v", err)
 	}
 	want := Config{
-		ClusterURL: "https://punch.raenzo.com",
+		ClusterURL: "https://punch.example.com",
 		Token:      "test-token",
 		STUN:       "stun.m-online.net",
 		HTTP:       "www.baidu.com",
@@ -40,10 +40,10 @@ func TestParseConfig(t *testing.T) {
 	if cfg != want {
 		t.Errorf("cfg = %+v\nwant %+v", cfg, want)
 	}
-	if got, want := cfg.DesiredURL(), "https://punch.raenzo.com/punches/desired"; got != want {
+	if got, want := cfg.DesiredURL(), "https://punch.example.com/punches/desired"; got != want {
 		t.Errorf("DesiredURL = %q, want %q", got, want)
 	}
-	if got, want := cfg.StatusURL(), "https://punch.raenzo.com/punches/status"; got != want {
+	if got, want := cfg.StatusURL(), "https://punch.example.com/punches/status"; got != want {
 		t.Errorf("StatusURL = %q, want %q", got, want)
 	}
 }
@@ -77,12 +77,12 @@ iface = pppoe-wan
 }
 
 func TestParseConfigErrors(t *testing.T) {
-	base := "cluster_url = https://punch.raenzo.com\ntoken = t\nstun = s\nhttp = h\niface = i\n"
+	base := "cluster_url = https://punch.example.com\ntoken = t\nstun = s\nhttp = h\niface = i\n"
 	for _, tc := range []struct{ name, body, want string }{
 		{"unknown key", base + "nft_pth = /x\n", "unknown key"},
 		{"missing required", "cluster_url = https://x\n", "token or token_file is required"},
 		{"not key-value", base + "oops\n", "key = value"},
-		{"bad url", "cluster_url = punch.raenzo.com\ntoken = t\nstun = s\nhttp = h\niface = i\n", "http(s) URL"},
+		{"bad url", "cluster_url = punch.example.com\ntoken = t\nstun = s\nhttp = h\niface = i\n", "http(s) URL"},
 		{"duplicate key", base + "token = twice\n", "duplicate key"},
 		{"bad interval", base + "interval = soon\n", "positive duration"},
 		{"bad fwmark", base + "fwmark = -1\n", "non-negative"},
@@ -127,7 +127,7 @@ func TestLoadConfigResolvesTokenFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	cfgPath := filepath.Join(dir, "punch.conf")
-	body := "cluster_url = https://punch.raenzo.com\n" +
+	body := "cluster_url = https://punch.example.com\n" +
 		"token_file = " + tok + "\n" +
 		"stun = stun.m-online.net\nhttp = www.baidu.com\niface = pppoe-wan\n"
 	if err := os.WriteFile(cfgPath, []byte(body), 0o644); err != nil {
@@ -144,7 +144,7 @@ func TestLoadConfigResolvesTokenFile(t *testing.T) {
 
 func TestLoadConfigRejectsMissingTokenFileAndAmbiguity(t *testing.T) {
 	dir := t.TempDir()
-	base := "cluster_url = https://punch.raenzo.com\n" +
+	base := "cluster_url = https://punch.example.com\n" +
 		"stun = stun.m-online.net\nhttp = www.baidu.com\niface = pppoe-wan\n"
 
 	missing := filepath.Join(dir, "missing.conf")

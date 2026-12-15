@@ -16,7 +16,7 @@ import (
 // the API contract and home-ops owns it: this test exists so that drift between the
 // Go types and the contract fails `go test ./...` instead of failing at apply time in
 // the cluster (which is where the apiserver would catch it, loudly but late).
-const crdPath = "../../config/crd/punch.raenzo.com_punches.yaml"
+const crdPath = "../../config/crd/punch.internal_punches.yaml"
 
 // crdPropertyKeys returns the property names of a schema node, or an empty set if the
 // node (or the whole path) is absent.

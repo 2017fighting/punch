@@ -122,7 +122,7 @@ func buildConfigMap(p *v1alpha1.Punch, punchDoc PunchDoc) (*unstructured.Unstruc
 			"labels": map[string]any{
 				"app.kubernetes.io/name":    "punch",
 				"app.kubernetes.io/part-of": "punch",
-				"punch.raenzo.com/punch":    p.Name,
+				"punch.internal/punch":    p.Name,
 			},
 			"ownerReferences": []any{map[string]any{
 				"apiVersion":         v1alpha1.GVK().GroupVersion().String(),

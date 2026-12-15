@@ -35,7 +35,7 @@ internal/controller/          desired list, status patch, ConfigMap writer, dead
 internal/agent/               config, natmap children, nft renderer + read-back, status snapshot
 ```
 
-`go test ./api/...` parses `config/crd/punch.raenzo.com_punches.yaml` and fails if the Go structs and the
+`go test ./api/...` parses `config/crd/punch.internal_punches.yaml` and fails if the Go structs and the
 CRD disagree, property for property — that is the "one source of truth" gate, since there is no
 `controller-gen` here. When home-ops changes the CRD, re-copy it and fix the types.
 
@@ -144,7 +144,7 @@ because it holds the token.
 
 ```ini
 # /etc/punch/punch.conf — installed by home-ops' router files/
-cluster_url = https://punch.raenzo.com
+cluster_url = https://punch.example.com
 token       = <same value as the controller's PUNCH_BEARER_TOKEN>
 stun        = stun.m-online.net
 http        = www.baidu.com
@@ -181,7 +181,7 @@ First manual run, before anything is installed:
 
 ```console
 # punchd -config /etc/punch/punch.conf -dry-run
-# punchd -dry-run: 1 desired punch(es) from https://punch.raenzo.com/punches/desired
+# punchd -dry-run: 1 desired punch(es) from https://punch.example.com/punches/desired
 # would be written to /usr/share/nftables.d/ruleset-post/punch.nft and applied with `nft -f`, then read back with `nft -j list table ip punch`
 destroy table ip punch
 table ip punch {
@@ -191,7 +191,7 @@ table ip punch {
 	}
 }
 # would run: natmap -k 30 -s stun.m-online.net -h www.baidu.com -b 27257 -4 -i pppoe-wan -e /var/run/punch/notify.sh -f 66
-# would POST https://punch.raenzo.com/punches/status (not sent in -dry-run):
+# would POST https://punch.example.com/punches/status (not sent in -dry-run):
 [ { "name": "qb-private", …, "state": "pending", "reason": "dry run: natmap not started" } ]
 ```
 

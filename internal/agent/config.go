@@ -21,7 +21,7 @@ const (
 // a comment. There is no UCI and no second declaration source — the desired list lives
 // in the cluster (ADR-0044: the router is a dumb actuator).
 //
-//	cluster_url = https://punch.raenzo.com
+//	cluster_url = https://punch.example.com
 //	token_file  = /etc/punch/token   # 0600 file holding the bearer token (preferred)
 //	token       = <inline bearer token>   # alternative; exactly one of the two
 //	stun        = stun.m-online.net
